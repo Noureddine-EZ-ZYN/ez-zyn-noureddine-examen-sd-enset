@@ -1,0 +1,19 @@
+services:
+  axon-server:
+    image: docker.axoniq.io/axoniq/axonserver:2024.2.4
+    container_name: axonn-server
+    hostname: localhost
+    ports:
+      - "8024:8024"
+      - "8124:8124"
+      - "8224:8224"
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+    volumes:
+      - axon-data:/axonserver/data
+      - axon-events:/axonserver/events
+    restart: unless-stopped
+
+volumes:
+  axon-data:
+  axon-events:
